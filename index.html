@@ -1,7 +1,7 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="PSPO I sınavına hazırlık: kısa soru setleri, dersler ve denemeler. Resmi sınav soruları değildir."><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src 'self' https://api.github.com https://gist.githubusercontent.com;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
-<link rel="manifest" href="uygulama.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PSPO I"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffe05a">
+<link rel="manifest" href="uygulama.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PSPO I"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffe04a">
 <link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="acilis-1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="acilis-1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="acilis-1260x2736.png">
@@ -385,6 +385,7 @@ a.row{text-decoration:none;color:inherit}
 .orn{margin:28px 0 34px}.dson{margin-bottom:26px}
 @media(max-width:739px){.dson>*{flex:1 1 100%}}
 /* eşitleme */
+#ust{position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:60;pointer-events:none}@media(min-width:740px){#ust{display:none}}@media(max-width:739px){:root{--st:calc(env(safe-area-inset-top,0px) + 8px)}}
 .esit .z{font-size:1.18rem;line-height:1.45}.adim{margin:26px 0 34px;padding-left:1.3em;display:grid;gap:28px}.adim li::marker{font-weight:700}.adim p{margin:0 0 12px}.esit .form{align-items:end}.esit .form label{flex:1 1 220px}.esit input,.esit textarea{width:100%;font:inherit;font-size:16px}.esit textarea{border:1px solid var(--line);border-radius:14px;padding:12px;resize:vertical}.err{color:var(--bad);font-weight:600;margin:10px 0 0!important}.err:empty{display:none}#icm{color:var(--ink)}
 /* canlı parçalar: P logosu, alev */
 .psvg .st{stroke-dasharray:1 1}.psvg.drw .st{animation:stm .42s var(--sheet) var(--o) both}@keyframes stm{from{stroke-dasharray:0 1}}
@@ -429,7 +430,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @media(min-width:1000px){.card>.opts{position:sticky;top:66px}}
 .opt.nt::before{transition:none}
 </style>
-</head><body>
+</head><body class="ye">
+<script>if(location.hash&&location.hash!=="#coz")document.body.className=""</script>
 <header id="top"><div class="bar">
   <h1><span class="vh">PSPO I</span><a href="#coz" class="logo" aria-label="PSPO I, ana ekran"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9.6 16.5V36" stroke="#1c1c1c" stroke-width="4.8" stroke-linecap="round"/><circle cx="21.4" cy="16.2" r="11.8" fill="#ffe04a" stroke="#1c1c1c" stroke-width="4.8"/><path d="M16 16.7l3.9 3.9 7-8.2" fill="none" stroke="#1c1c1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PSPO I</span></a></h1>
   <a class="rdy" id="left" href="#durum" hidden></a>
@@ -445,7 +447,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 <footer><div class="fi"><p id="sync" role="status">Kayıt: eşitleniyor…</p><p>Sorular resmi sınav soruları değildir. Alıntılar birebirdir: <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> © 2020 Ken Schwaber ve Jeff Sutherland, <a href="https://www.scrum.org/resources/online-evidence-based-management-guide" target="_blank" rel="noopener">EBM Guide</a> © Scrum.org, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="scrim" data-dc></div><div class="sheeted" id="dsh"><button class="grab" aria-label="Kapat" data-dc tabindex="-1"></button><div class="sc" id="dsc"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="esitle.js?a8ed8ca895"></script>
+<script src="esitle.js?7af76f8182"></script>
 <script>
 {
 /* ---------- içerik ---------- */
@@ -1398,8 +1400,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 }
 </script>
 <script>
-/* durum çubuğu rengi sayfayı izler */
-{const t=document.querySelector('meta[name=theme-color]'),f=()=>{const b=document.body.classList,c=(b.contains('ye')||b.contains('sk'))?'#ffe05a':'#ffffff';if(t.content!==c)t.content=c};new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:['class']});f()}
+/* durum çubuğu sayfanın renginde: yeni Safari theme-color'a değil, en üstteki sabit öğenin rengine bakar ve değişikliği ancak öğe yenilenince görür */
+{const t=document.querySelector('meta[name=theme-color]');let on='',q=0;
+const f=()=>{q=0;const b=document.body.classList,p=document.querySelector('.panel'),y=b.contains('sk')||b.contains('ye')&&!(p&&p.getBoundingClientRect().top<14),c=y?'#ffe04a':'#ffffff';if(c===on)return;on=c;t.content=c;document.getElementById('ust')?.remove();const e=document.createElement('div');e.id='ust';e.setAttribute('aria-hidden','true');e.style.backgroundColor=c;document.body.append(e)},r=()=>{q=q||requestAnimationFrame(f)};
+new MutationObserver(r).observe(document.body,{attributes:true,attributeFilter:['class']});addEventListener('scroll',r,{passive:true});addEventListener('resize',r);f()}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
 </script>
 </body></html>
