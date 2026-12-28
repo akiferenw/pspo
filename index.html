@@ -443,6 +443,10 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 .kr{display:inline-flex;align-items:center;gap:14px}.lv{font-style:normal;display:inline-flex;align-items:center;gap:3px;font-weight:600;color:var(--ink)}.lv u{width:5px;height:12px;border-radius:2px;background:#dcdcdc;text-decoration:none}.lv u:last-of-type{margin-right:5px}.lv.l1 u:first-child,.lv.l2 u:nth-child(-n+2),.lv.l3 u{background:var(--ink)}
 .lvb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0}.lvb button{display:grid;gap:2px;justify-items:start;text-align:left;padding:12px 14px;min-height:64px;border-radius:16px}.lvb small{color:var(--mut);font-weight:400;line-height:1.3}.lvh{margin:22px 0 4px;font-size:1.05rem}
 .kolon{display:grid;gap:44px;align-content:start}
+@media(min-width:900px) and (max-height:770px){.panel .rows:has(>li:nth-child(9)) .row{min-height:36px;padding-block:0;line-height:1.08}.panel .rows:has(>li:nth-child(9))+div:has(.days){margin-top:8px!important}}
+@media(min-width:900px) and (max-height:665px){.panel .rows:has(>li:nth-child(9))+div:has(.days) h2{display:none}}
+@media(min-width:900px) and (min-height:760.1px) and (max-height:900px){.panel .rows:has(>li:nth-child(8)) .row{min-height:44px;padding-block:1px;line-height:1.2}}
+@media(min-width:900px) and (min-height:690.1px) and (max-height:770px){.panel .rows:has(>li:nth-child(8)) .row{min-height:38px;padding-block:0;line-height:1.12}.panel .rows:has(>li:nth-child(8))+div:has(.days){margin-top:8px!important}}
 .opt.nt::before{transition:none}
 </style>
 </head><body class="ye">
@@ -462,13 +466,13 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 <footer><div class="fi"><p id="sync" role="status">Kayıt: eşitleniyor…</p><p>Sorular resmi sınav soruları değildir. Alıntılar birebirdir: <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> © 2020 Ken Schwaber ve Jeff Sutherland, <a href="https://www.scrum.org/resources/online-evidence-based-management-guide" target="_blank" rel="noopener">EBM Guide</a> © Scrum.org, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Diğer Scrum.org sayfaları özetlenmiştir.</p></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="scrim" data-dc></div><div class="sheeted" id="dsh"><button class="grab" aria-label="Kapat" data-dc tabindex="-1"></button><div class="sc" id="dsc"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="esitle.js?6803291cd8"></script>
+<script src="esitle.js?a2da767571"></script>
 <script>
 {
 /* ---------- içerik ---------- */
 const AREAS={emp:'Empirizm ve Scrum değerleri',team:'Scrum Takımı ve sorumluluklar',self:'Kendi kendini yöneten takımlar',evt:'Scrum olayları',art:'Artefaktlar ve Done',val:'Ürün değeri, vizyon, strateji',pbm:'Product Backlog yönetimi',stk:'Paydaşlar ve müşteriler',fc:'Tahmin ve sürüm planlama'};
 const AS={emp:'Empirizm',team:'Scrum Takımı',self:'Öz yönetim',evt:'Olaylar',art:'Artefaktlar',val:'Ürün değeri',pbm:'Backlog',stk:'Paydaşlar',fc:'Tahmin'};
-const MODE={diag:'Teşhis testi',drill:'Konu çalışması',mock:'Tam deneme',wrong:'Yanlışlarım',mix:'Karışık 20',rev:'Tekrar',set:'5 soru',trap:'Tuzak soruları',ders:'Ders soruları',uns:'Emin olmadıklarım',tf:'Hızlı tur',mult:'Çok seçenekli',lvl:'Zorluğa göre'};
+const MODE={diag:'Teşhis testi',drill:'Konu çalışması',mock:'Tam deneme',wrong:'Yanlışlarım',mix:'Karışık 20',rev:'Tekrar',set:'5 soru',trap:'Tuzak soruları',ders:'Ders soruları',uns:'Emin olmadıklarım',tf:'Hızlı tur',mult:'Çok seçenekli',lvl:'Zorluğa göre',yk:'Yanlışlarımdan yeni sorular'};
 const LINKS={guide:'https://scrumguides.org/scrum-guide.html',ebm:'https://www.scrum.org/resources/online-evidence-based-management-guide',so:'https://www.scrum.org/open-assessments/scrum-open',po:'https://www.scrum.org/open-assessments/product-owner-open',pspo:'https://www.scrum.org/assessments/professional-scrum-product-owner-i-certification',read:'https://www.scrum.org/resources/suggested-reading-professional-scrum-product-owner',poy:'https://www.scrum.org/resources-product-owners',conduct:'https://www.scrum.org/support/standard-conduct-assessments'};
 /* id: kayıtlı görevlerle eşleşir, değiştirme. Sıra plandaki sıradır. */
 const MODS=[
@@ -767,6 +771,7 @@ function pick(g){
   }
   else if(g.m==='drill'){const pool=Q.filter(q=>q.a===g.a),a=late(shuf(pool.filter(q=>!(q.id in lr)))),b=shuf(pool.filter(q=>lr[q.id]===0)),c=pool.filter(q=>lr[q.id]===1).sort((x,y)=>tr[x.id].due<tr[y.id].due?-1:1),n=g.n||10;const w=b.slice(0,Math.ceil(n/2));qs=shuf([...w,...a,...b.slice(w.length),...c].slice(0,n))}
   else if(g.m==='wrong'){qs=shuf((g.ids||wrongList()).filter(i=>QM[i]).map(i=>QM[i])).slice(0,15);qs=shuf([...qs,...twins(qs,Q,lr)])}
+  else if(g.m==='yk'){const l=ykList(),b={};for(const q of l.sort((x,y)=>x.lv-y.lv))(b[q.yk]=b[q.yk]||[]).push(q);const s=shuf(Object.values(b)),o=[];while(o.length<9&&s.some(x=>x.length))for(const x of s)if(x.length&&o.length<9)o.push(x.shift());qs=o}
   else if(g.m==='lvl'){const pool=Q.filter(q=>q.lv===g.lv),w=shuf(pool.filter(q=>lr[q.id]===0)),r=pool.filter(q=>lr[q.id]===1).sort((x,y)=>tr[x.id].due<tr[y.id].due?-1:1);qs=shuf([...w.slice(0,3),...late(shuf(pool.filter(q=>!(q.id in lr)))),...w.slice(3),...r].slice(0,g.n||10))}
   else if(g.m==='uns')qs=shuf(unsList().map(i=>QM[i])).slice(0,20);
   else if(g.m==='ders'){const l=Q.filter(q=>inL(q,g.l));qs=[...late(shuf(l.filter(q=>!(q.id in lr)))),...shuf(l.filter(q=>lr[q.id]===0)),...shuf(l.filter(q=>lr[q.id]===1))].slice(0,5)}
@@ -1012,7 +1017,7 @@ function banHtml(l){return l.map(([p,i])=>`<div class="ban"><p><b>${MODE[p.T.m]}
 let hAn=true,hT=-1e9;
 function vHome(){
   if(hAn&&!(dbWait&&!A.length)){hAn=false;hT=performance.now()}const ho=performance.now()-hT,an=ho<1500;
-  const rd=readiness(),wr=wrongList().length,un=unsList().length,dn=dayN(today()),g=goal(),h=homeState(),sr=streak(),skt=!A.length||sr.on?'':sr.n?`${sr.ice.has(addD(today(),-1))?'Dün mola hakkın devreye girdi. ':''}${sr.left}\u00a0soru çözersen serin ${sr.n+1} güne çıkar.`:sr.best?`${sr.left}\u00a0soruyla yeni bir seri başlar. En uzunu ${sr.best} gündü.`:`${sr.left}\u00a0soruyla seri başlar.`;
+  const rd=readiness(),wr=wrongList().length,yk=ykList().length,un=unsList().length,dn=dayN(today()),g=goal(),h=homeState(),sr=streak(),skt=!A.length||sr.on?'':sr.n?`${sr.ice.has(addD(today(),-1))?'Dün mola hakkın devreye girdi. ':''}${sr.left}\u00a0soru çözersen serin ${sr.n+1} güne çıkar.`:sr.best?`${sr.left}\u00a0soruyla yeni bir seri başlar. En uzunu ${sr.best} gündü.`:`${sr.left}\u00a0soruyla seri başlar.`;
   if(rd.ready&&!sigOff){const bh=bestHour(),d=addD(today(),1);
     return `<section class="hero">${pSvg({p:100,f:0,an:1,t:'5/5',s:'koşul tamam'})}<h2 class="say" style="font-size:clamp(2.4rem,9vw,3.6rem);letter-spacing:-.03em">Hazırsın.</h2><p class="say2">Beş koşulun beşi de tamam. Önerim: <b>${fd(d)}, saat ${pad(bh.h)}:00</b>.</p><div class="acts"><a class="btn ink" href="${LINKS.pspo}" target="_blank" rel="noopener">Resmi sınav sayfası</a><button class="txt" style="color:var(--ink)" data-sig>Biraz daha çözeyim</button></div></section>
     <section class="panel"><h2>Neden hazırsın?</h2>${condHtml(rd)}<p class="note" style="margin-top:14px">${esc(bh.why)} Garanti değil, ama ölçtüğümüz her şey bunu gösteriyor. Son deneme eskirse işaret kalkar.</p></section>`}
@@ -1021,7 +1026,7 @@ function vHome(){
   if(h.k==='park'||h.k==='diag')rows.push(row(goAttr({m:'set'}),'5 soru','Kısa set, cevabı hemen görürsün'));
   if(A.length&&!A.some(a=>a.mode==='diag'))rows.push(row(goAttr({m:'diag',task:'m0-0'}),'Teşhis testi','30 soru, en fazla 25 dakika'));
   let mc=0,mt=0;{const l=lastRes();for(const i in l)if(QM[i].t==='m'){mt++;mc+=l[i]}}
-  rows.push(row(goAttr({m:'tf'}),'Hızlı tur','10 doğru/yanlış kartını savur'),row(goAttr({m:'mock'}),'Tam deneme','80 soru, 60 dakika, sınav gibi İngilizce'),row(goAttr({m:'mult'}),'Çok seçenekli',mt>=3?`Bu türde ${mt} sorudan ${mc} tanesini bildin`:'10 soru, birden çok doğru şık'),row(goAttr({m:'wrong'})+(wr?'':' disabled'),'Yanlışlarım',wr?'Yanına aynı konudan yeni soru gelir':'Şu an yanlışın yok',wr||''),...(un?[row(goAttr({m:'uns'}),'Emin olmadıklarım','Emin olarak doğru yapınca listeden çıkar',un)]:[]),row('data-topics','Konu ya da zorluk seç','9 konu; kolay, orta, zor'),row(goAttr({m:'mix'}),'Karışık','Her konudan 20 soru'));
+  rows.push(row(goAttr({m:'tf'}),'Hızlı tur','10 doğru/yanlış kartını savur'),row(goAttr({m:'mock'}),'Tam deneme','80 soru, 60 dakika, sınav gibi İngilizce'),row(goAttr({m:'mult'}),'Çok seçenekli',mt>=3?`Bu türde ${mt} sorudan ${mc} tanesini bildin`:'10 soru, birden çok doğru şık'),row(goAttr({m:'wrong'})+(wr?'':' disabled'),'Yanlışlarım',wr?'Yanına aynı konudan yeni soru gelir':'Şu an yanlışın yok',wr||''),...(yk&&A.length?[row(goAttr({m:'yk'}),'Yanlışlarımdan yeni sorular','Yanıldığın 9 kural, her biri kolaydan zora',yk)]:[]),...(un?[row(goAttr({m:'uns'}),'Emin olmadıklarım','Emin olarak doğru yapınca listeden çıkar',un)]:[]),row('data-topics','Konu ya da zorluk seç','9 konu; kolay, orta, zor'),row(goAttr({m:'mix'}),'Karışık','Her konudan 20 soru'));
   return `<section class="hero"><button class="pbtn" id="basla" aria-label="${h.t}${h.u?', '+h.u:''}">${pSvg({p:pct(dn,g),f:0,an,o:Math.round(ho),live:1,q:Math.min(100-Math.min(100,pct(dn,g)),500/g),t:h.t,s:h.u})}</button><h2 class="say">${say}</h2><p class="say2">${s2}</p>${A.length?'<a class="btn sm yb" href="#yorum" data-yorum>Beni değerlendir</a>':''}</section>
   <section class="panel">${banHtml(P.map((p,i)=>[p,i]).filter(x=>h.k!=='park'||x[1]))}<ul class="rows">${rows.join('')}</ul>${h.k==='park'?`<div class="acts"><button class="txt sm" data-drop="0" data-ask="Emin misin? Sil">Yarım testi sil</button></div>`:''}<div style="margin-top:34px"><h2 style="font-size:1.15rem">${span()[1]}</h2>${days()}</div></section>`}
 function begin(){const h=homeState();if(h.k==='wait'){go=true;return}
@@ -1167,6 +1172,8 @@ function quitDlg(){
   if(T.fb){const a=nchk(T);pop(dh('Ara mı veriyorsun?',a?`${n} sorunun ${a} tanesini çözdün.`:'Henüz soru çözmedin.')+`<div class="col"><button class="cta" data-dc>Teste dön</button><button data-pause>Sonra devam et</button>${a?'<button data-fin>Burada bitir</button>':'<button data-quit>Kaydetmeden çık</button>'}</div>`);return}
   pop(dh('Ara mı veriyorsun?',`${n} sorunun ${answered()} tanesini cevapladın. Ara verirsen süre durur.`)+`<div class="col"><button class="cta" data-dc>Teste dön</button><button data-pause>Ara ver, sonra devam et</button><button data-rvw>Gözden geçir ve bitir</button><button class="txt" data-quit data-ask="Cevapların silinecek. Yine de çık">Kaydetmeden çık</button></div>`)}
 function nums(){return `<p class="note" style="margin:0">Koyu: cevaplandı. Açık: boş. Çizgili: eksik seçenek. Sarı nokta: işaretledin.</p><div class="nums">${T.qs.map((x,k)=>`<button data-j="${k}" class="${half(x)?'h':T.ans[x.id]?.length?'a':''} ${T.fl[x.id]?'f':''} ${k===T.i&&!T.end?'c':''}" aria-label="Soru ${k+1}${half(x)?', eksik seçenek':T.ans[x.id]?.length?', cevaplandı':', boş'}${T.fl[x.id]?', işaretli':''}">${k+1}</button>`).join('')}</div>`}
+/* yanlış yapılan kurallardan yazılan yeni sorular: doğru yapılana kadar listede */
+function ykList(){const l=lastRes();return Q.filter(q=>q.yk&&l[q.id]!==1)}
 /* zorluk düzeyi başına son cevaplar */
 function lvStats(){const l=lastRes(),o={1:[0,0],2:[0,0],3:[0,0]};for(const i in l){const x=o[QM[i].lv];x[1]++;x[0]+=l[i]}return o}
 function lvBtns(){const s=lvStats();return `<div class="lvb">${[1,2,3].map(k=>`<button ${goAttr({m:'lvl',lv:k,n:10})}><b>${LV[k]}</b><small>${s[k][1]?`%${pct(...s[k])}, ${s[k][1]} soru`:'henüz çözmedin'}</small></button>`).join('')}</div>`}

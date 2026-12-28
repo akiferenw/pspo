@@ -18,4 +18,4 @@ Adres: https://akiferenw.github.io/pspo/
 
 Sorular resmi sınav soruları değildir. Alıntılar: Scrum Guide © 2020 Ken Schwaber ve Jeff Sutherland; EBM Guide © Scrum.org, CC BY-SA 4.0. Yazı tipi Gabarito, SIL Open Font License.
 
-Soru bankası: 379 özgün soru, kolay / orta / zor. Zorluk etiketleri resmi değildir. Scrum.org'un Product Owner sayfaları yalnızca kısaca özetlenir.
+Soru bankası: 406 özgün soru, kolay / orta / zor. Zorluk etiketleri resmi değildir. Scrum.org'un Product Owner sayfaları yalnızca kısaca özetlenir.
