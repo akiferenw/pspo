@@ -324,7 +324,6 @@ body.t .toast{bottom:auto;top:calc(var(--st) + 62px);transform:translate(-50%,-1
 @media(max-height:520px){:root{--dock:74px}.dock{padding-top:12px;padding-bottom:max(8px,var(--sb))}.dock button{min-height:48px}}
 @media(min-width:740px){dialog .sheeted{inset:50% auto auto 50%;width:min(560px,92vw);max-height:84vh;translate:-50% -50%;border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.3)}dialog .sheeted::after,dialog .sheeted .grab{display:none}dialog .sheeted .sc{padding:22px 26px 26px}}
 
-@media(prefers-reduced-transparency:reduce) and (max-width:739px){#nav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media(prefers-contrast:more){:root{--mut:#444;--line:#8a8a8a}#nav a{color:var(--ink)}.opt{box-shadow:inset 0 0 0 1.5px #6e6e6e}}
 /* seri */
 .skb,.skb:hover{background:none;padding:0 8px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:700 1rem/1 var(--dis);font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -468,7 +467,9 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
  body:not(.ye):not(.sk):not(.t) #top{position:sticky;top:0;z-index:20;background:linear-gradient(#fff 35%,rgba(255,255,255,0))}
  body.ye #nav{--cam:rgba(255,255,255,.3)}
 }
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#nav,.kirik #nav,.lang,.dock .fl:not([aria-pressed=true]),.qtop .x,.toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#nav,.lang,.dock .fl:not([aria-pressed=true]),.qtop .x{background:#fff!important;box-shadow:0 0 0 1px #8a8a8a!important}.toast{background:var(--ink)}#thumb,.lang::before{background:#dedede}}
+@media(prefers-contrast:more){#nav,.kirik #nav,.lang,.dock .fl:not([aria-pressed=true]),.qtop .x,.toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#nav,.lang,.dock .fl:not([aria-pressed=true]),.qtop .x{background:#fff!important;box-shadow:0 0 0 1px #8a8a8a!important}.toast{background:var(--ink)}#thumb,.lang::before{background:#dedede}}
+/* sistemin saydamlık ayarı yerine uygulama içi "Cam görünüm" anahtarı geçerlidir */
+.duz #nav,.duz.kirik #nav,.duz .lang,.duz .dock .fl:not([aria-pressed=true]),.duz .qtop .x,.duz .toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.duz #nav,.duz .lang,.duz .dock .fl:not([aria-pressed=true]),.duz .qtop .x{background:#fff!important;box-shadow:0 0 0 1px #8a8a8a!important}.duz .toast{background:var(--ink)}.duz #thumb,.duz .lang::before{background:#dedede}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav,.lang,.dock .fl:not([aria-pressed=true]){background:#fff}.toast{background:var(--ink)}}
 .calm #thumb.git{animation:none}
 body.ye .lang{--cam:rgba(255,255,255,.34);--camf:blur(8px)}@media(min-width:740px){body.ye.ye #nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
@@ -491,7 +492,7 @@ body.ye .lang{--cam:rgba(255,255,255,.34);--camf:blur(8px)}@media(min-width:740p
 <footer><div class="fi"><p id="sync" role="status">Kayıt: eşitleniyor…</p><p>Sorular resmi sınav soruları değildir. Alıntılar birebirdir: <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> © 2020 Ken Schwaber ve Jeff Sutherland, <a href="https://www.scrum.org/resources/online-evidence-based-management-guide" target="_blank" rel="noopener">EBM Guide</a> © Scrum.org, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Diğer Scrum.org sayfaları özetlenmiştir.</p></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="scrim" data-dc></div><div class="sheeted" id="dsh"><button class="grab" aria-label="Kapat" data-dc tabindex="-1"></button><div class="sc" id="dsc"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="esitle.js?6fa8f65238"></script>
+<script src="esitle.js?709b026d2a"></script>
 <script>
 {
 /* ---------- içerik ---------- */
@@ -903,6 +904,7 @@ const project=(v,d=.998)=>v/1000*d/(1-d),band=(o,dim,c=.55)=>o*dim*c/(dim+c*Math
 function tracker(){let h=[];return {add(p){const t=performance.now();h.push([t,p]);while(h.length>2&&t-h[0][0]>90)h.shift()},v(){const n=performance.now(),a=h[0],b=h[h.length-1];return h.length<2||n-b[0]>70||b[0]-a[0]<4?0:(b[1]-a[1])/(b[0]-a[0])*1000}}}
 /* animasyon anahtarı uygulamanın kendisinde (İlerleme > Plan); bu cihaza kaydedilir */
 const AK='pspo1-anim',DE=document.documentElement;try{DE.classList.toggle('calm',localStorage.getItem(AK)==='off')}catch(e){}
+const CK='pspo1-cam';try{DE.classList.toggle('duz',localStorage.getItem(CK)==='off')}catch(e){}
 const calm=()=>DE.classList.contains('calm');
 const WQ=matchMedia('(min-width:1000px),(min-width:720px) and (max-height:520px)'),MQ=matchMedia('(min-width:740px)');
 let byKey=false,pt=[0,0];
@@ -1249,7 +1251,7 @@ function vPlan(){
   return `${sub('plan')}<div class="nar" style="max-width:680px">${c<0?`<h2 class="h1">Adımların hepsi tamam.</h2><p class="mut">Tam deneme çöz, yanlışlarını temizle, tekrar et. İşaret beş koşul tamam olunca çıkar.</p><button class="cta" ${goAttr({m:'mock'})}>Yeni tam deneme</button>`:`<p class="mut" style="margin:0">${n} / ${L.length} adım tamam</p><section class="now1"><h2>${esc(L[c].t)}</h2>${li(L[c].tasks)}</section>`}
   <p class="note">Tarih yok: bir adım bitince sıradaki açılır. Soru işleri, konuyu nerede çözersen çöz kendiliğinden işaretlenir.</p>
   ${dl.length?`<section style="margin-top:34px"><h2>Her gün</h2>${li(dl)}</section>`:''}
-  <details data-d="set" ${OD.has('set')?'open':''}><summary>Günlük hedef: ${goal()} soru</summary><form class="form" id="sf" style="padding:6px 0 22px"><label for="s4">Günlük soru hedefi<input type="number" id="s4" min="5" max="150" inputmode="numeric" value="${goal()}" style="width:9em"></label><button>Kaydet</button></form></details><a class="row" href="#esitle"><span><b>Cihazları eşitle</b><small>Telefon ve bilgisayar aynı kayıtta</small></span><span class="v">${GIST.on&&!GIST.dead?'Bağlı':'Kapalı'}</span></a><button class="row" data-anim aria-pressed="${!calm()}"><span><b>Animasyonlar</b><small>Bu cihazda. Dokununca ${calm()?'açılır':'kapanır'}.</small></span><span class="v">${calm()?'Kapalı':'Açık'}</span></button>
+  <details data-d="set" ${OD.has('set')?'open':''}><summary>Günlük hedef: ${goal()} soru</summary><form class="form" id="sf" style="padding:6px 0 22px"><label for="s4">Günlük soru hedefi<input type="number" id="s4" min="5" max="150" inputmode="numeric" value="${goal()}" style="width:9em"></label><button>Kaydet</button></form></details><a class="row" href="#esitle"><span><b>Cihazları eşitle</b><small>Telefon ve bilgisayar aynı kayıtta</small></span><span class="v">${GIST.on&&!GIST.dead?'Bağlı':'Kapalı'}</span></a><button class="row" data-anim aria-pressed="${!calm()}"><span><b>Animasyonlar</b><small>Bu cihazda. Dokununca ${calm()?'açılır':'kapanır'}.</small></span><span class="v">${calm()?'Kapalı':'Açık'}</span></button><button class="row" data-cam aria-pressed="${!DE.classList.contains('duz')}"><span><b>Cam görünüm</b><small>Menü ve düğmeler, altındakini gösterir</small></span><span class="v">${DE.classList.contains('duz')?'Kapalı':'Açık'}</span></button>
   <section class="sec"><h2 style="margin-bottom:6px">Tüm adımlar</h2><ul class="rows">${L.map((x,i)=>{const k=x.tasks.filter(y=>y.done).length;return `<li class="step ${x.ok?'ok':i===c?'cu':''}"><details data-d="a${i}" ${OD.has('a'+i)?'open':''}><summary><i>${x.ok?I.ok:i+1}</i><span>${esc(x.t)}</span><em>${x.ok?'tamam':i===c?'şimdi':`${k} / ${x.tasks.length}`}</em></summary>${li(x.tasks.map(t=>({...t,id:t.id})))}</details></li>`}).join('')}</ul></section></div>`}
 function vHist(){
   const l=A.filter(a=>(a.mode==='mock'||a.mode==='diag')&&whole(a)).slice(-10),ds=[...new Set(A.filter(a=>a.mode==='set').map(a=>a.day))],rows=[...A.filter(a=>a.mode!=='set'),...ds.map(grp)].sort((x,y)=>x.at<y.at?1:-1);
@@ -1377,6 +1379,7 @@ document.addEventListener('click',e=>{
   if(c('[data-hb]')){R=null;render();scrollTo(0,0);return}
   if(c('[data-restart]')){restart();home();return}
   if(b=c('[data-ex],[data-exr]')){explain(b);return}
+  if(c('[data-cam]')){const off=!DE.classList.contains('duz');DE.classList.toggle('duz',off);try{localStorage.setItem(CK,off?'off':'on')}catch(e){}render();$('[data-cam]')?.focus({preventScroll:true});return}
   if(c('[data-anim]')){const off=!calm();DE.classList.toggle('calm',off);try{localStorage.setItem(AK,off?'off':'on')}catch(e){}hAn=true;render();$('[data-anim]')?.focus({preventScroll:true});return}
   if(c('[data-skc]')){skNext();return}
   if(c('#skb')){skPop();return}
