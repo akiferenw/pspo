@@ -1,5 +1,5 @@
 /* internetsiz de açılır: önce ağ, 2,5 saniyede gelmezse saklanan kopya */
-const C='pspo-709b026d2a-e302c10f',F=['./','esitle.js?709b026d2a','sorular.json','gabarito-latin.woff2','gabarito-latin-ext.woff2','ikon-180.png','ikon-192.png','uygulama.webmanifest'];
+const C='pspo-e8e37c0f3f-e302c10f',F=['./','esitle.js?e8e37c0f3f','sorular.json','gabarito-latin.woff2','gabarito-latin-ext.woff2','ikon-180.png','ikon-192.png','uygulama.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pspo-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -447,23 +447,25 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @media(min-width:900px) and (min-height:760.1px) and (max-height:900px){.panel .rows:has(>li:nth-child(8)) .row{min-height:44px;padding-block:1px;line-height:1.2}}
 @media(min-width:900px) and (min-height:690.1px) and (max-height:770px){.panel .rows:has(>li:nth-child(8)) .row{min-height:38px;padding-block:0;line-height:1.12}.panel .rows:has(>li:nth-child(8))+div:has(.days){margin-top:8px!important}}
 /* ---------- cam: yalnızca gezinme ve denetimlerde, içerikte değil ---------- */
-:root{--cam:rgba(255,255,255,.52);--camf:blur(8px) saturate(150%);--camr:inset 0 0 0 .5px rgba(255,255,255,.55),inset 1.2px 1.2px 1px -.4px #fff,inset -1.2px -1.2px 1px -.4px rgba(255,255,255,.9),inset 0 -5px 10px -6px rgba(255,255,255,.75),inset 0 0 0 1px rgba(0,0,0,.045);--cams:0 1px 2px rgba(0,0,0,.08),0 10px 32px rgba(0,0,0,.16)}
-#nav,.lang,.dock .fl:not([aria-pressed=true]),.qtop .x{background:var(--cam);-webkit-backdrop-filter:var(--camf);backdrop-filter:var(--camf);box-shadow:var(--camr),var(--cams)}
-.lang,.qtop .x{box-shadow:var(--camr),0 1px 2px rgba(0,0,0,.08),0 3px 12px rgba(0,0,0,.09)}
+:root{--cam:rgba(255,255,255,.56);--camf:blur(9px) saturate(150%);--ince:.67px;--k1:.36;--k2:.13;--sec:rgba(28,28,30,.085)}
+@media(max-resolution:1.4dppx){:root{--ince:1px;--k1:.5;--k2:.18}}@media(min-resolution:1.41dppx) and (max-resolution:2.4dppx){:root{--ince:.5px;--k1:.5;--k2:.18}}
+#nav,.lang,.dock .fl:not([aria-pressed=true]),.qtop .x{background:var(--cam);-webkit-backdrop-filter:var(--camf);backdrop-filter:var(--camf);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 2px 14px rgba(70,70,120,.045),0 4px 22px rgba(0,0,0,.05)}
+.dock .fl,.qtop .x{position:relative}
+/* saç teli kenar: yanlarda koyu, üstte ve altta açık */
+#nav::after,.lang::after,.dock .fl:not([aria-pressed=true])::after,.qtop .x::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--ince);background:linear-gradient(90deg,rgba(0,0,0,var(--k1)),rgba(0,0,0,var(--k2)) 13%,rgba(0,0,0,var(--k2)) 87%,rgba(0,0,0,var(--k1)));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.qtop .x::after{background:rgba(0,0,0,.2)}
 .lang button,#nav a{color:var(--ink)}
-.lang::before,#thumb{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.22)),rgba(28,28,28,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 1px 1px 1px -.3px #fff,inset -1px -1px 1px -.3px rgba(255,255,255,.85),0 1px 5px rgba(0,0,0,.1)}
-.lang::before{background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 .5px #fff,0 1px 4px rgba(0,0,0,.2)}
-#nav a.on{font-weight:700}
+.lang::before,#thumb{background:var(--sec);box-shadow:none}
+#nav a{font-weight:500}#nav a.on{font-weight:600}
 .kirik #nav{-webkit-backdrop-filter:none;backdrop-filter:url(#kirilma) blur(4px) saturate(150%)}
 #thumb.git{animation:damla .42s var(--sheet)}@keyframes damla{0%{scale:1}40%{scale:1.13 1.09}72%{scale:.97 .985}100%{scale:1}}
 #nav.tut #thumb{scale:1.1 1.12;transition:translate .12s linear,width .2s,scale .2s var(--out)}
-.dock .cta:not(:disabled){box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5),inset 1.2px 1.4px 1px -.4px rgba(255,255,255,.95),inset -1px -1px 1px -.4px rgba(255,255,255,.6),0 8px 24px rgba(120,95,0,.2)}
 .toast{background:rgba(28,28,28,.8);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),inset 1px 1px 1px -.4px rgba(255,255,255,.5),0 10px 34px rgba(0,0,0,.24)}
-@media(max-width:739px){#nav{touch-action:none;-webkit-user-select:none;user-select:none}#nav a{-webkit-touch-callout:none}}
+@media(max-width:739px){#nav{left:20px;right:20px;transform:none;max-width:420px;margin-inline:auto;padding:4px;bottom:max(14px,calc(var(--sb) - 14px));touch-action:none;-webkit-user-select:none;user-select:none}#nav a{-webkit-touch-callout:none;flex:1;width:auto;min-width:0;min-height:55px;gap:3px;font-size:.72rem}#nav a svg{width:26px;height:26px}#thumb{top:4px;height:calc(100% - 8px)}body:not(.t) footer{padding-bottom:calc(112px + var(--sb))}}
 @media(min-width:740px){
- #nav{gap:2px;padding:4px;margin-left:18px;border-radius:99px;box-shadow:var(--camr),0 1px 2px rgba(0,0,0,.07),0 6px 20px rgba(0,0,0,.09)}
+ #nav{gap:2px;padding:4px;margin-left:18px;border-radius:99px}
  #nav a{padding:0 18px;min-height:40px;font-size:.97rem;color:var(--ink)}
- #thumb{top:4px;bottom:auto;height:calc(100% - 8px);border-radius:99px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.22)),rgba(28,28,28,.1)}
+ #thumb{top:4px;bottom:auto;height:calc(100% - 8px);border-radius:99px;background:var(--sec)}
  body:not(.ye):not(.sk):not(.t) #top{position:sticky;top:0;z-index:20;background:linear-gradient(#fff 35%,rgba(255,255,255,0))}
  body.ye #nav{--cam:rgba(255,255,255,.3)}
 }
@@ -473,6 +475,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav,.lang,.dock .fl:not([aria-pressed=true]){background:#fff}.toast{background:var(--ink)}}
 .calm #thumb.git{animation:none}
 body.ye .lang{--cam:rgba(255,255,255,.34);--camf:blur(8px)}@media(min-width:740px){body.ye.ye #nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+.duz #nav::after,.duz .lang::after,.duz .dock .fl::after,.duz .qtop .x::after{content:none!important}@media(prefers-contrast:more){#nav::after,.lang::after,.dock .fl::after,.qtop .x::after{content:none!important}}
 .opt.nt::before{transition:none}
 </style>
 </head><body class="ye">
@@ -492,7 +495,7 @@ body.ye .lang{--cam:rgba(255,255,255,.34);--camf:blur(8px)}@media(min-width:740p
 <footer><div class="fi"><p id="sync" role="status">Kayıt: eşitleniyor…</p><p>Sorular resmi sınav soruları değildir. Alıntılar birebirdir: <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> © 2020 Ken Schwaber ve Jeff Sutherland, <a href="https://www.scrum.org/resources/online-evidence-based-management-guide" target="_blank" rel="noopener">EBM Guide</a> © Scrum.org, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Diğer Scrum.org sayfaları özetlenmiştir.</p></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="scrim" data-dc></div><div class="sheeted" id="dsh"><button class="grab" aria-label="Kapat" data-dc tabindex="-1"></button><div class="sc" id="dsc"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="esitle.js?709b026d2a"></script>
+<script src="esitle.js?e8e37c0f3f"></script>
 <script>
 {
 /* ---------- içerik ---------- */
@@ -1520,7 +1523,7 @@ if(/Chrome\/\d/.test(navigator.userAgent)&&'ResizeObserver' in window)new Resize
 let s=null;const alt=x=>[...nav.querySelectorAll('a')].reduce((a,b)=>{const m=e=>{const r=e.getBoundingClientRect();return Math.abs(r.left+r.width/2-x)};return m(b)<m(a)?b:a});
 nav.addEventListener('pointerdown',e=>{if(innerWidth<740&&e.isPrimary&&!e.button)s={x:e.clientX,on:false,id:e.pointerId}});
 nav.addEventListener('pointermove',e=>{if(!s||e.pointerId!==s.id)return;if(!s.on){if(Math.abs(e.clientX-s.x)<8)return;s.on=true;nav.classList.add('tut');try{nav.setPointerCapture(e.pointerId)}catch{}}
-  const r=nav.getBoundingClientRect(),t=$('#thumb'),w=t.offsetWidth;t.style.translate=Math.min(Math.max(e.clientX-r.left-w/2,5),r.width-w-5)+'px'});
+  const r=nav.getBoundingClientRect(),t=$('#thumb'),w=t.offsetWidth;t.style.translate=Math.min(Math.max(e.clientX-r.left-w/2,4),r.width-w-4)+'px'});
 const son=(e,ip)=>{if(!s||e.pointerId!==s.id)return;const on=s.on;s=null;if(!on)return;nav.classList.remove('tut');const a=alt(e.clientX);const dur=v=>{v.preventDefault();v.stopPropagation()};nav.addEventListener('click',dur,true);setTimeout(()=>nav.removeEventListener('click',dur,true),60);
   if(ip||a.classList.contains('on'))thumb();else location.hash=a.getAttribute('href')};
 nav.addEventListener('pointerup',e=>son(e));nav.addEventListener('pointercancel',e=>son(e,true));nav.addEventListener('dragstart',e=>e.preventDefault())}
